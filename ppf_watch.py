@@ -273,9 +273,9 @@ def build_card(p, e, stock_qty=None, soldout_ts=None, in_stock_sec=None, soldout
     qty = stock_qty if stock_qty is not None else p.get("stock_qty")
 
     if soldout:
-        head = "🔴 <b>%s</b> 已售罄" % esc(name)
+        head = "🔴 <b>PPFlight %s</b> 已售罄" % esc(name)
     else:
-        head = "🟢 <b>%s</b>" % esc(name)
+        head = "🟢 <b>PPFlight %s</b>" % esc(name)
         if e.get("new"):
             head += "（新上架）"
 
