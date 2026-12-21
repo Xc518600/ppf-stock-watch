@@ -1,0 +1,23 @@
+[Unit]
+Description=PPFlight restock monitor -> Telegram channel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 改成你自己的 Telegram bot token 与目标频道/会话 ID
+Environment=TG_BOT_TOKEN=123456789:REPLACE_WITH_YOUR_BOT_TOKEN
+Environment=TG_CHAT_ID=-1000000000000
+Environment=STATE_FILE=/var/lib/ppf-stock-watch/state.json
+# 可选：推广参数（默认 1315）、数据中心时区等
+# Environment=PPF_AFF_CODE=1315
+ExecStart=/usr/bin/python3 -u /opt/ppf-stock-watch/ppf_watch.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
