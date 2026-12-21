@@ -33,8 +33,8 @@ TZ = timezone(timedelta(hours=8))
 AFF_CODE = os.environ.get("PPF_AFF_CODE", "1315").strip()
 DEFAULT_URL = "https://www.ppflight.com/?aff=%s" % AFF_CODE
 
-# 按套餐名映射官网商品 PID（官网详情页格式：/?pid=N&locale=en_US&aff=1315）
-# StockPing 数据不带 PID，需要按当前官网列表逐档核对填写；未填的套餐回退到 DEFAULT_URL
+# 按套餐名映射官网商品 PID（官方推广格式：https://www.ppflight.com/?aff=1315&pid=套餐PID）
+# StockPing 数据不带 PID，需要按当前官网/推广面板逐档核对填写；未填的套餐回退到 DEFAULT_URL
 PRODUCT_PID = {
     # "US.LAX02 LITE S2": 8,
 }
@@ -44,7 +44,7 @@ def product_url(name, fallback=None):
     """生成带推广 aff 与商品 pid 的套餐详情链接，无 pid 时回退。"""
     pid = PRODUCT_PID.get(name)
     if pid:
-        return "https://www.ppflight.com/?pid=%s&locale=en_US&aff=%s" % (pid, AFF_CODE)
+        return "https://www.ppflight.com/?aff=%s&pid=%s" % (AFF_CODE, pid)
     return with_aff(fallback or DEFAULT_URL)
 
 
