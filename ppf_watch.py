@@ -362,8 +362,17 @@ def build_card(p, e, stock_qty=None, soldout_ts=None, in_stock_sec=None, soldout
             stock += "（剩余 %d 台）" % qty
         lines.append("📦 <b>库存状态：</b>%s" % stock)
         lines.append("🕐 <b>补货时间：</b>%s" % fmt_dt(e.get("ts")))
-    # 每行之间空一行，避免卡片拥挤
-    return "\n\n".join([ln for ln in lines if ln])
+    # 同组行单换行，组与组之间空一行
+    blocks, cur = [], []
+    for ln in lines:
+        if ln:
+            cur.append(ln)
+        elif cur:
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    return "\n\n".join("\n".join(b) for b in blocks)
 
 
 def tg_call(method, params, timeout=20):
