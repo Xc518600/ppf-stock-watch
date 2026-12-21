@@ -33,6 +33,20 @@ TZ = timezone(timedelta(hours=8))
 AFF_CODE = os.environ.get("PPF_AFF_CODE", "1315").strip()
 DEFAULT_URL = "https://www.ppflight.com/?aff=%s" % AFF_CODE
 
+# 按套餐名映射官网商品 PID（官网详情页格式：/?pid=N&locale=en_US&aff=1315）
+# StockPing 数据不带 PID，需要按当前官网列表逐档核对填写；未填的套餐回退到 DEFAULT_URL
+PRODUCT_PID = {
+    # "US.LAX02 LITE S2": 8,
+}
+
+
+def product_url(name, fallback=None):
+    """生成带推广 aff 与商品 pid 的套餐详情链接，无 pid 时回退。"""
+    pid = PRODUCT_PID.get(name)
+    if pid:
+        return "https://www.ppflight.com/?pid=%s&locale=en_US&aff=%s" % (pid, AFF_CODE)
+    return with_aff(fallback or DEFAULT_URL)
+
 
 def with_aff(url):
     """给 ppflight 链接补上推广参数 aff（已带则不重复）。"""
@@ -398,9 +412,9 @@ def push_restock(state, pid, item, in_stock, qty, product):
     e = item["event"]
     p = product or e.get("product") or {}
     text = build_card(p, e, stock_qty=qty)
-    url = with_aff(p.get("url") or DEFAULT_URL)
-    mid = send_card(text, url)
     name = p.get("name") or pid
+    url = product_url(name, p.get("url"))
+    mid = send_card(text, url)
     if mid:
         state["messages"][pid] = {
             "mid": mid,
@@ -431,7 +445,7 @@ def edit_soldout(state, pid, e):
         in_stock_sec=e.get("in_stock_seconds"),
         stock_qty=0,
     )
-    ok = edit_card(msg["mid"], text, with_aff(msg.get("url") or DEFAULT_URL))
+    ok = edit_card(msg["mid"], text, product_url(msg.get("name"), msg.get("url")))
     if ok:
         msg["status"] = "sold_out"
         msg["soldout_ts"] = e.get("ts")
