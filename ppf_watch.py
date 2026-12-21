@@ -315,6 +315,7 @@ def build_card(p, e, stock_qty=None, soldout_ts=None, in_stock_sec=None, soldout
     lines = [head, ""]
     if region:
         lines.append("🌐 <b>地区：</b>%s" % esc(region))
+        lines.append("")
 
     hw = []
     if spec.get("cpu"):
