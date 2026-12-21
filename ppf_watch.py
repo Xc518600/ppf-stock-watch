@@ -36,7 +36,26 @@ DEFAULT_URL = "https://www.ppflight.com/?aff=%s" % AFF_CODE
 # 按套餐名映射官网商品 PID（官方推广格式：https://www.ppflight.com/?aff=1315&pid=套餐PID）
 # StockPing 数据不带 PID，需要按当前官网/推广面板逐档核对填写；未填的套餐回退到 DEFAULT_URL
 PRODUCT_PID = {
-    # "US.LAX02 LITE S2": 8,
+    "US.LAX02 LITE S2": 56,
+    "US.LAX02 LITE M2": 57,
+    "US.LAX02 LITE L2": 58,
+    "US.LAX02 PLUS S2": 59,
+    "US.LAX02 PLUS M2": 60,
+    "US.LAX02 PLUS L2": 61,
+    "US.LAX02 GLIDE S3": 70,
+    "US.LAX02 GLIDE M3": 71,
+    "US.LAX02 GLIDE L3": 72,
+    "US.LAX02 LIFT S3": 73,
+    "US.LAX02 LIFT S3+": 74,
+    "US.LAX02 LIFT M3": 75,
+    "US.LAX02 LIFT L3": 76,
+    "US.LAX02 LIFT XL3": 77,
+    "US.LAX01 边角料 S": 83,
+    "US.LAX01 边角料 M": 84,
+    "US.LAX01 边角料 L": 85,
+    "SG.SG01 Global MAX": 86,
+    "SG.SG01 Core S": 88,
+    "SG.SG01 Core S （先行者套餐）": 89,
 }
 
 
